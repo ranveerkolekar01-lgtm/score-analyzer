@@ -1,0 +1,41 @@
+// Online C compiler to run C program online.
+#include <stdio.h>
+struct player{
+    int ply_no;
+    char ply_name[20];
+    int ply_achv;
+    
+};
+int main() {
+    int n;
+    struct player ply[11];
+printf("enter max no of players in the team ");
+scanf("%d",&n);
+    
+   for(int i=0;i<n;i++){
+       printf("\n*************PLAYER NO. %d **************",i+1);
+       printf("\n enter jersey no.");
+       scanf("%d",&ply[i].ply_no);
+       printf(" enter player name.");
+       scanf("%s",&ply[i].ply_name);
+       printf(" enter achivements.");
+       scanf("%d",&ply[i].ply_achv);
+   }
+    // Sort players by achievements (ascending order)
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (ply[j].ply_achv < ply[j + 1].ply_achv) {
+                struct player temp = ply[j];
+                ply[j] = ply[j + 1];
+                ply[j + 1] = temp;
+            }
+        }
+    }
+    printf("\n***********RANKING OF PLAYERS **************\n");
+for(int i=0;i<n;i++){
+    printf("\n%d jersey no.%d",i+1,ply[i].ply_no);
+    printf("\n player name.%s",ply[i].ply_name);
+    printf("\n No of achviements. %d",ply[i].ply_achv);
+}
+    return 0;
+}
